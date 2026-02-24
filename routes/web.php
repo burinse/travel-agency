@@ -12,13 +12,13 @@ use App\Http\Controllers\TourController;
 */
 
 // Головна сторінка
-Route::get('/', [MainController::class, 'index']);
+Route::get('/', [MainController::class, 'index'])->name('home');
 
 // Сторінка "Про проєкт"
-Route::get('/about', [MainController::class, 'about']);
+Route::get('/about', [MainController::class, 'about'])->name('about');
 
-// Каталог об'єктів (Тури)
-Route::get('/tours', [TourController::class, 'index']);
+// Каталог турів
+Route::get('/tours', [TourController::class, 'index'])->name('tours.index');
 
-// Сторінка конкретного об'єкту (за ID)
-Route::get('/tours/{id}', [TourController::class, 'show']);
+// Детальна сторінка туру
+Route::get('/tours/{id}', [TourController::class, 'show'])->name('tours.show');

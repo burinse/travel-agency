@@ -9,20 +9,15 @@ class MainController extends Controller
     // Головна сторінка
     public function index()
     {
-        return "<h1>Вітаємо на сайті туристичної фірми!</h1>
-                <p>Знайдіть тур своєї мрії разом з нами.</p>
-                <ul>
-                    <li><a href='/tours'>Переглянути всі тури</a></li>
-                    <li><a href='/about'>Про проєкт</a></li>
-                </ul>";
+        // Вказуємо назву файлу resources/views/home.blade.php
+        return view('home'); 
     }
 
     // Сторінка "Про проєкт"
     public function about()
     {
-        return "<h1>Про проєкт</h1>
-                <p>Дана система розроблена для автоматизації роботи туристичної фірми.</p>
-                <p>Виконавець: Томченко Владислав Русланович, студент 3 курсу.</p>
-                <a href='/'>Назад на головну</a>";
+        // Вказуємо назву файлу resources/views/about.blade.php
+        // (переконайтеся, що ви створили файл about.blade.php)
+        return view('about');
     }
 }
