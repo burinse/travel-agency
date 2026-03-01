@@ -11,9 +11,13 @@
     <header class="bg-indigo-600 text-white shadow-lg p-4">
         <div class="container mx-auto flex justify-between items-center">
             <h1 class="text-xl font-bold">TourAgency</h1>
-            <nav class="space-x-4">
+            <nav class="flex items-center space-x-4">
                 <a href="{{ url('/') }}" class="hover:underline">Головна</a>
                 <a href="{{ url('/tours') }}" class="hover:underline">Тури</a>
+                <a href="{{ route('admin.tours.index') }}" 
+                   class="bg-white text-indigo-600 px-3 py-1 rounded-md font-bold text-sm hover:bg-indigo-50 transition shadow-sm">
+                   Адмін-панель
+                </a>
             </nav>
         </div>
     </header>

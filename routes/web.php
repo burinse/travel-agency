@@ -22,3 +22,10 @@ Route::get('/tours', [TourController::class, 'index'])->name('tours.index');
 
 // Детальна сторінка туру
 Route::get('/tours/{id}', [TourController::class, 'show'])->name('tours.show');
+
+use App\Http\Controllers\Admin\TourAdminController;
+
+// Адмінська частина 
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::resource('tours', TourAdminController::class);
+});
