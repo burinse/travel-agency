@@ -1,34 +1,36 @@
 <!DOCTYPE html>
-<html lang="uk">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Туристична фірма')</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-gray-50 min-h-screen flex flex-col">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <header class="bg-indigo-600 text-white shadow-lg p-4">
-        <div class="container mx-auto flex justify-between items-center">
-            <h1 class="text-xl font-bold">TourAgency</h1>
-            <nav class="flex items-center space-x-4">
-                <a href="{{ url('/') }}" class="hover:underline">Головна</a>
-                <a href="{{ url('/tours') }}" class="hover:underline">Тури</a>
-                <a href="{{ route('admin.tours.index') }}" 
-                   class="bg-white text-indigo-600 px-3 py-1 rounded-md font-bold text-sm hover:bg-indigo-50 transition shadow-sm">
-                   Адмін-панель
-                </a>
-            </nav>
+        <title>@yield('title', config('app.name', 'Laravel'))</title>
+
+        <link rel="preconnect" href="https://fonts.bunny.net">
+        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
+    </head>
+    <body class="font-sans antialiased">
+        <div class="min-h-screen bg-gray-100">
+            @include('layouts.navigation')
+
+            @isset($header)
+                <header class="bg-white shadow">
+                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+                        {{ $header }}
+                    </div>
+                </header>
+            @endisset
+
+            <main>
+                @if(isset($slot))
+                    {{ $slot }}
+                @else
+                    @yield('content')
+                @endif
+            </main>
         </div>
-    </header>
-
-    <main class="container mx-auto p-8 flex-grow">
-        @yield('content')
-    </main>
-
-    <footer class="bg-gray-800 text-gray-400 text-center p-4">
-        <p>&copy; 2026 Лабораторна робота Laravel</p>
-    </footer>
-
-</body>
+    </body>
 </html>

@@ -3,7 +3,7 @@
 @section('title', $tour['name'])
 
 @section('content')
-<div class="max-w-4xl mx-auto">
+<div class="max-w-4xl mx-auto py-8">
     {{-- Основна картка туру --}}
     <div class="bg-white rounded-3xl shadow-lg border border-gray-100 overflow-hidden relative">
         <div class="p-8 md:p-12">
@@ -11,7 +11,8 @@
             <p class="text-indigo-600 font-bold mb-8 uppercase tracking-widest text-sm">Країна: {{ $tour['country'] }}</p>
             
             <div class="prose max-w-none text-gray-600 mb-10 text-lg leading-relaxed">
-                {{ $tour['long_description'] }}
+                {{-- Перевірка на випадок, якщо long_description порожній --}}
+                {{ $tour['long_description'] ?? 'Детальний опис цього туру згодом з\'явиться на сайті. Очікуйте на оновлення!' }}
             </div>
 
             <div class="flex items-center justify-between p-8 bg-gray-50 rounded-2xl border border-gray-100">
@@ -27,17 +28,16 @@
         </div>
     </div>
 
-    <a href="{{ route('tours.index') }}" class="inline-block mt-8 text-gray-400 hover:text-indigo-600 transition-colors ml-4">
+    {{-- ТУТ ВИПРАВЛЕНО: веде на публічний список, а не в адмінку --}}
+    <a href="{{ route('tours.public') }}" class="inline-block mt-8 text-gray-400 hover:text-indigo-600 transition-colors ml-4">
         ← Повернутися до списку турів
     </a>
 </div>
 
 {{-- МОДАЛЬНЕ ВІКНО --}}
 <div id="bookingModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
-    {{-- Затемнення фону --}}
     <div class="absolute inset-0 bg-gray-900/60 backdrop-blur-sm" onclick="toggleModal(false)"></div>
     
-    {{-- Контент вікна --}}
     <div class="relative bg-white w-full max-w-lg rounded-3xl shadow-2xl p-8 transform transition-all">
         <div class="flex justify-between items-center mb-6">
             <h2 class="text-2xl font-black text-gray-900">Бронювання туру</h2>
@@ -46,19 +46,16 @@
 
         <form action="#" class="space-y-4">
             <div class="grid grid-cols-2 gap-4">
-                {{-- Поле Ім'я --}}
                 <div>
                     <label class="block text-xs font-bold text-gray-400 uppercase mb-1 ml-1">Ім'я</label>
                     <input type="text" id="user_name" placeholder="Олександр" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-50 outline-none transition-all">
                 </div>
-                {{-- НОВЕ ПОЛЕ: Прізвище --}}
                 <div>
                     <label class="block text-xs font-bold text-gray-400 uppercase mb-1 ml-1">Прізвище</label>
                     <input type="text" id="user_surname" placeholder="Коваленко" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-50 outline-none transition-all">
                 </div>
             </div>
 
-            {{-- Поле Телефон --}}
             <div>
                 <label class="block text-xs font-bold text-gray-400 uppercase mb-1 ml-1">Контактний телефон</label>
                 <input type="tel" id="user_phone" placeholder="+380..." class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-50 outline-none transition-all">
