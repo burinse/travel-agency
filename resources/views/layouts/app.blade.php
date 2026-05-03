@@ -7,15 +7,24 @@
 
         <title>@yield('title', config('app.name', 'Laravel'))</title>
 
+        <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
 
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
+        <!-- Tailwind CSS via CDN (щоб уникнути помилок з Vite) -->
+        <script src="https://cdn.tailwindcss.com"></script>
+
+        {{-- Закоментовано для усунення помилки 500, оскільки фронтенд працює окремо на React --}}
+        {{-- @vite(['resources/css/app.css', 'resources/js/app.js']) --}}
     </head>
     <body class="font-sans antialiased">
         <div class="min-h-screen bg-gray-100">
-            @include('layouts.navigation')
+            {{-- Перевіряємо наявність навігації, щоб не було помилок --}}
+            @if (Route::has('login'))
+                @include('layouts.navigation')
+            @endif
 
+            <!-- Page Heading -->
             @isset($header)
                 <header class="bg-white shadow">
                     <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
@@ -24,12 +33,15 @@
                 </header>
             @endisset
 
+            <!-- Page Content -->
             <main>
-                @if(isset($slot))
-                    {{ $slot }}
-                @else
-                    @yield('content')
-                @endif
+                <div class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+                    @if(isset($slot))
+                        {{ $slot }}
+                    @else
+                        @yield('content')
+                    @endif
+                </div>
             </main>
         </div>
     </body>
